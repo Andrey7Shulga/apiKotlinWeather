@@ -1,0 +1,6 @@
+  key: bb98b761a6a29f43187db0c088800fc4
+  project:
+    api:
+      baseUri: http://api.weatherstack.com/
+      appHeaderJson: application/json
+

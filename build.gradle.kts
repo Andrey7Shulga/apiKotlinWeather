@@ -20,8 +20,26 @@ dependencies {
     testImplementation(kotlin("test"))
     implementation("org.springframework.boot:spring-boot-starter")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
+    implementation("org.springframework.boot:spring-boot-starter-log4j2")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+    implementation("io.github.microutils:kotlin-logging-jvm:3.0.4")
+    implementation(group = "ch.qos.logback", name = "logback-classic", version = "1.4.5")
+    implementation("io.rest-assured:rest-assured:5.3.0")
+    implementation("io.rest-assured:json-path:5.3.0")
+    implementation("io.rest-assured:xml-path:5.3.0")
+    implementation("io.rest-assured:json-schema-validator:5.3.0")
+    implementation("org.apache.logging.log4j:log4j-api:2.19.0")
+    implementation("org.apache.logging.log4j:log4j-core:2.19.0")
+
+}
+
+configurations {
+    all {
+        exclude( group = "org.springframework.boot", module = "spring-boot-starter-logging")
+    }
 }
 
 tasks.test {

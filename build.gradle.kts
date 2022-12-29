@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     id("org.springframework.boot") version "2.7.7"
     id("io.spring.dependency-management") version "1.1.0"
+    id("io.qameta.allure") version "2.8.1"
     kotlin("jvm") version "1.7.21"
     application
 }
@@ -15,6 +16,11 @@ repositories {
     mavenCentral()
     gradlePluginPortal()
 }
+
+//allure {
+//    version = '2.13.1'
+//    autoconfigure = false
+//}
 
 dependencies {
     testImplementation(kotlin("test"))
@@ -33,7 +39,11 @@ dependencies {
     implementation("io.rest-assured:json-schema-validator:5.3.0")
     implementation("org.apache.logging.log4j:log4j-api:2.19.0")
     implementation("org.apache.logging.log4j:log4j-core:2.19.0")
-
+    implementation("io.qameta.allure:allure-model:2.20.0")
+    implementation("io.qameta.allure:allure-generator:2.20.0")
+    implementation("io.qameta.allure:allure-java-commons:2.20.0")
+    implementation("io.qameta.allure:allure-attachments:2.20.0")
+    implementation("ru.yandex.qatools.allure:allure-java-adaptor-api:1.5.4")
 }
 
 configurations {

@@ -6,4 +6,5 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 class ApiProperties {
     lateinit var baseUri: String
     lateinit var appHeaderJson: String
+    lateinit var key: String
 }

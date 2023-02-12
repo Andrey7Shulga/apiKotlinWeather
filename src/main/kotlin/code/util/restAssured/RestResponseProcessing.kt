@@ -56,20 +56,12 @@ class RestResponseProcessing {
             .given()
             .spec(requestSpecification)
 
-        if (contentType != null) {
-            request.contentType(contentType)
-        }
-        if (headers?.exist() == true) {
-            request.headers(headers)
-        }
-        if (body != null) {
-            request.body(body)
-        }
-        if (params != null) {
-            request.params(params)
-        }
-        if (queryParams != null) {
-            request.queryParams(queryParams)
+        when {
+            contentType != null -> request.contentType(contentType)
+            headers?.exist() == true -> request.headers(headers)
+            body != null -> request.body(body)
+            params != null -> request.params(params)
+            queryParams != null -> request.queryParams(queryParams)
         }
 
         return when {

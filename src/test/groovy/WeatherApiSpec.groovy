@@ -2,14 +2,17 @@ import code.service.Endpoints
 import code.service.ProcessService
 import code.util.restAssured.RestResponseProcessing
 import org.apache.http.HttpStatus
-import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
+import spock.lang.Retry
 import spock.lang.Specification
 
+//@Retry
 class WeatherApiSpec extends Specification {
 
-    @Autowired private ProcessService processService
-    @Autowired private RestResponseProcessing restResponseProcessing
+    @Autowired
+    private ProcessService processService
+    @Autowired
+    private RestResponseProcessing restResponseProcessing
 
     def "Authorized user is capable of getting weather info of #city"() {
         when: "A #city weather info is received"

@@ -28,13 +28,18 @@ class RestResponseProcessing(
         response: ValidatableResponse,
         statusCode: Int,
         clazz: Class<T>
-    ): T = `check response`(response, statusCode).`as`(clazz)
+    ): T =
+        `check response`(response, statusCode)
+            .`as`(clazz)
 
     fun <T> `check and convert response to a list of specific type`(
         response: ValidatableResponse,
         statusCode: Int,
         clazz: Class<T>
-    ): List<T> = `check response`(response, statusCode).jsonPath().getList("", clazz)
+    ): List<T> =
+        `check response`(response, statusCode)
+            .jsonPath()
+            .getList("", clazz)
 
     fun `create a request`(
         method: Method,

@@ -8,19 +8,17 @@ import io.restassured.filter.log.ResponseLoggingFilter
 import io.restassured.specification.RequestSpecification
 import io.restassured.specification.ResponseSpecification
 
-class RestAssuredSpecifications(
-) {
-    fun baseRequestSpec() : RequestSpecification {
-        return RequestSpecBuilder()
+class RestAssuredSpecifications {
+
+    fun baseRequestSpec(): RequestSpecification =
+        RequestSpecBuilder()
             .setRelaxedHTTPSValidation()
             .addFilter(ResponseLoggingFilter())
             .addFilter(RequestLoggingFilter())
             .build()
-    }
 
-    fun baseResponseSpec(): ResponseSpecification {
-        return ResponseSpecBuilder()
+    fun baseResponseSpec(): ResponseSpecification =
+        ResponseSpecBuilder()
             .log(LogDetail.ALL)
             .build()
-    }
 }

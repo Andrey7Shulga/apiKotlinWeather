@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component
 @Component
 class RestResponseProcessing {
 
-    fun `check response`(response: ValidatableResponse, statusCode: Int): ExtractableResponse<Response> =
+    fun checkResponse(response: ValidatableResponse, statusCode: Int): ExtractableResponse<Response> =
         response
             .spec(baseResponseSpec())
             .assertThat()
@@ -22,20 +22,20 @@ class RestResponseProcessing {
             .and()
             .extract()
 
-    fun <T> `check and convert response to a specific type`(
+    fun <T> checkAndConvertResponseToSpecificType(
         response: ValidatableResponse,
         statusCode: Int,
         clazz: Class<T>
     ): T =
-        `check response`(response, statusCode)
+        checkResponse(response, statusCode)
             .`as`(clazz)
 
-    fun <T> `check and convert response to a list of specific type`(
+    fun <T> CheckAndConvertResponseToSpecificTypeList(
         response: ValidatableResponse,
         statusCode: Int,
         clazz: Class<T>
     ): List<T> =
-        `check response`(response, statusCode)
+        checkResponse(response, statusCode)
             .jsonPath()
             .getList("", clazz)
 

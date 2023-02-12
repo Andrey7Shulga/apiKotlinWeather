@@ -1,7 +1,5 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import java.net.URI
-import kotlin.collections.mutableSetOf
-import org.gradle.api.tasks.testing.logging.TestLogEvent
 
 plugins {
     id("org.springframework.boot") version "2.7.7"
@@ -9,6 +7,7 @@ plugins {
     id("io.qameta.allure") version "2.8.1"
     kotlin("jvm") version "1.7.21"
     application
+    groovy
 }
 
 group = "org.example"
@@ -60,6 +59,9 @@ dependencies {
     testImplementation("org.hamcrest:hamcrest-core:2.2") // only necessary if Hamcrest matchers are used
     testRuntimeOnly("net.bytebuddy:byte-buddy:1.12.17") // allows mocking of classes (in addition to interfaces)
     testRuntimeOnly("org.objenesis:objenesis:3.3") // allows mocking of classes without default constructor (together with ByteBuddy or CGLIB)
+
+    testImplementation(kotlin("test-junit5"))
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
 }
 
 configurations {
@@ -68,15 +70,21 @@ configurations {
     }
 }
 
-tasks.test {
-    useJUnitPlatform()
-    testLogging {
-        events  = mutableSetOf(TestLogEvent.PASSED, TestLogEvent.SKIPPED, TestLogEvent.FAILED)
+tasks {
+    withType<KotlinCompile> {
+        kotlinOptions.jvmTarget = "11"
     }
-}
-
-tasks.withType<KotlinCompile> {
-    kotlinOptions.jvmTarget = "1.8"
+    withType<Test> {
+        useJUnitPlatform()
+        testLogging {
+            events("passed", "skipped", "failed")
+            showExceptions = true
+            exceptionFormat =  org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+            showCauses = true
+            showStackTraces = true
+            showStandardStreams = false
+        }
+    }
 }
 
 application {

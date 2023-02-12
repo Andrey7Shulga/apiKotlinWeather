@@ -1,7 +1,7 @@
 package code.service
 
 import code.config.ApiProperties
-import code.util.restAssured.RestAssuredSpecifications
+import code.util.restAssured.RestAssuredSpecifications.baseRequestSpec
 import code.util.restAssured.RestResponseProcessing
 import io.restassured.http.ContentType
 import io.restassured.http.Header
@@ -25,19 +25,18 @@ object MapKeys {
 @Service
 class ProcessService(
     private val properties: ApiProperties,
-    private val restAssuredSpecifications: RestAssuredSpecifications,
     private val restResponseProcessing: RestResponseProcessing
 ) {
 
     private fun getRequestWithQueryParams(endpoint: String, queryParams: Map<String, Any>): ValidatableResponse {
         val header = Header("accept", properties.appHeaderJson)
         val baseUrl = properties.baseUri
-        logger.info { "Header: $header" }
-        logger.info { "Base url: $baseUrl" }
+        logger.debug { "Header: $header" }
+        logger.debug { "Base url: $baseUrl" }
 
         return restResponseProcessing.`create a request`(
             Method.GET,
-            restAssuredSpecifications.baseRequestSpec(),
+            baseRequestSpec(),
             ContentType.JSON,
             Headers(mutableListOf(header)),
             null,

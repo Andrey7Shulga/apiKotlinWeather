@@ -1,5 +1,6 @@
 package code.util.restAssured
 
+import code.util.restAssured.RestAssuredSpecifications.baseResponseSpec
 import io.restassured.RestAssured
 import io.restassured.http.ContentType
 import io.restassured.http.Headers
@@ -11,18 +12,15 @@ import io.restassured.specification.RequestSpecification
 import org.springframework.stereotype.Component
 
 @Component
-class RestResponseProcessing(
-    private val restAssuredSpecifications: RestAssuredSpecifications
-) {
+class RestResponseProcessing {
 
-    fun `check response`(response: ValidatableResponse, statusCode: Int): ExtractableResponse<Response> {
-        return response
-            .spec(restAssuredSpecifications.baseResponseSpec())
+    fun `check response`(response: ValidatableResponse, statusCode: Int): ExtractableResponse<Response> =
+        response
+            .spec(baseResponseSpec())
             .assertThat()
             .statusCode(statusCode)
             .and()
             .extract()
-    }
 
     fun <T> `check and convert response to a specific type`(
         response: ValidatableResponse,
@@ -74,16 +72,19 @@ class RestResponseProcessing(
             request.queryParams(queryParams)
         }
 
-        return if (pathParams.isNotEmpty()) {
-            request
-                .`when`()
-                .request(method, actualUrl, *pathParams)
-                .then()
-        } else {
-            request
-                .`when`()
-                .request(method, actualUrl)
-                .then()
+        return when {
+            pathParams.isNotEmpty() -> {
+                request
+                    .`when`()
+                    .request(method, actualUrl, *pathParams)
+                    .then()
+            }
+            else -> {
+                request
+                    .`when`()
+                    .request(method, actualUrl)
+                    .then()
+            }
         }
     }
 }

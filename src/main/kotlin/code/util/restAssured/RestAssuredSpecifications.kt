@@ -8,8 +8,8 @@ import io.restassured.filter.log.ResponseLoggingFilter
 import io.restassured.specification.RequestSpecification
 import io.restassured.specification.ResponseSpecification
 
-class RestAssuredSpecifications {
-
+object RestAssuredSpecifications {
+    @JvmStatic
     fun baseRequestSpec(): RequestSpecification =
         RequestSpecBuilder()
             .setRelaxedHTTPSValidation()
@@ -17,6 +17,7 @@ class RestAssuredSpecifications {
             .addFilter(RequestLoggingFilter())
             .build()
 
+    @JvmStatic
     fun baseResponseSpec(): ResponseSpecification =
         ResponseSpecBuilder()
             .log(LogDetail.ALL)

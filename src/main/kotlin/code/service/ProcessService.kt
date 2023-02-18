@@ -49,7 +49,7 @@ class ProcessService(
 
     fun getWeatherForACityWithKey(city: String, endpoint: String): ValidatableResponse {
         val key = properties.key
-        val query: Map<String, Any> = mapOf(MapKeys.ACCESS_KEY to key, MapKeys.QUERY to city)
+        val query = mapOf(MapKeys.ACCESS_KEY to key, MapKeys.QUERY to city)
         logger.debug { "Access key: $key" }
         logger.info { "City: $city" }
         logger.info { "Endpoint: $endpoint" }

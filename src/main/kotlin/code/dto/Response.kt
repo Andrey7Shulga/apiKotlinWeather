@@ -1,5 +1,7 @@
 package code.dto
 
+import com.fasterxml.jackson.annotation.JsonProperty
+
 class CurrentWeatherResponse {
     val current: Current? = null
     val request: Request? = null
@@ -7,22 +9,22 @@ class CurrentWeatherResponse {
 }
 
 class Current {
-    val observationTime: String? = null
+    @JsonProperty("observation_time") val observationTime: String? = null
     val temperature: Int? = null
-    val weatherCode: Int? = null
-    val weatherIcons: List<String>? = null
-    val weatherDescriptions: List<String>? = null
-    val windSpeed: Int? = null
-    val windDegree: Int? = null
-    val windDir: String? = null
+    @JsonProperty("weather_code") val weatherCode: Int? = null
+    @JsonProperty("weather_icons") val weatherIcons: List<String>? = null
+    @JsonProperty("weather_descriptions") val weatherDescriptions: List<String>? = null
+    @JsonProperty("wind_speed") val windSpeed: Int? = null
+    @JsonProperty("wind_degree") val windDegree: Int? = null
+    @JsonProperty("wind_dir") val windDir: String? = null
     val pressure: Int? = null
-    val preCip: Int? = null
+    val precip: Int? = null
     val humidity: Int? = null
-    val cloudCover: Int? = null
-    val feelsLike: Int? = null
-    val uvIndex: Int? = null
+    val cloudcover: Int? = null
+    val feelslike: Int? = null
+    @JsonProperty("uv_index") val uvIndex: Int? = null
     val visibility: Int? = null
-    val isDay: String? = null
+    @JsonProperty("is_day") val isDay: String? = null
 }
 
 class Request {
@@ -38,8 +40,8 @@ class Location {
     val region: String? = null
     val lat: String? = null
     val lon: String? = null
-    val timezoneId: String? = null
+    @JsonProperty("timezone_id") val timezoneId: String? = null
     val localtime: String? = null
-    val localtimeEpoch: Long? = null
-    val utcOffset: String? = null
+    @JsonProperty("localtime_epoch") val localtimeEpoch: Long? = null
+    @JsonProperty("utc_offset") val utcOffset: String? = null
 }

@@ -34,6 +34,7 @@ dependencies {
 //    implementation(group = "ch.qos.logback", name = "logback-classic", version = "1.4.5")
     //REST Assured
     implementation("io.rest-assured:rest-assured:5.3.0")
+    implementation("io.rest-assured:rest-assured-all:5.3.0")
     implementation("io.rest-assured:json-path:5.3.0")
     implementation("io.rest-assured:xml-path:5.3.0")
     implementation("io.rest-assured:json-schema-validator:5.3.0")

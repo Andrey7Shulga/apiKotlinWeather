@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "query",
+        "language",
+        "unit"
+      ]
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "string"
+        },
+        "lon": {
+          "type": "string"
+        },
+        "timezone_id": {
+          "type": "string"
+        },
+        "localtime": {
+          "type": "string"
+        },
+        "localtime_epoch": {
+          "type": "integer"
+        },
+        "utc_offset": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "country",
+        "region",
+        "lat",
+        "lon",
+        "timezone_id",
+        "localtime",
+        "localtime_epoch",
+        "utc_offset"
+      ]
+    },
+    "current": {
+      "type": "object",
+      "properties": {
+        "observation_time": {
+          "type": "string"
+        },
+        "temperature": {
+          "type": "integer"
+        },
+        "weather_code": {
+          "type": "integer"
+        },
+        "weather_icons": {
+          "type": "array",
+          "items": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "weather_descriptions": {
+          "type": "array",
+          "items": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "wind_speed": {
+          "type": "integer"
+        },
+        "wind_degree": {
+          "type": "integer"
+        },
+        "wind_dir": {
+          "type": "string"
+        },
+        "pressure": {
+          "type": "integer"
+        },
+        "precip": {
+          "type": "number"
+        },
+        "humidity": {
+          "type": "integer"
+        },
+        "cloudcover": {
+          "type": "integer"
+        },
+        "feelslike": {
+          "type": "integer"
+        },
+        "uv_index": {
+          "type": "integer"
+        },
+        "visibility": {
+          "type": "integer"
+        },
+        "is_day": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "observation_time",
+        "temperature",
+        "weather_code",
+        "weather_icons",
+        "weather_descriptions",
+        "wind_speed",
+        "wind_degree",
+        "wind_dir",
+        "pressure",
+        "humidity",
+        "cloudcover",
+        "feelslike",
+        "uv_index",
+        "visibility",
+        "is_day"
+      ]
+    }
+  },
+  "required": [
+    "request",
+    "location",
+    "current"
+  ]
+}

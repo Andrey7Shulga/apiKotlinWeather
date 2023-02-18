@@ -20,6 +20,6 @@ object RestAssuredSpecifications {
     @JvmStatic
     fun baseResponseSpec(): ResponseSpecification =
         ResponseSpecBuilder()
-            .log(LogDetail.ALL)
+            .log(LogDetail.STATUS)
             .build()
 }

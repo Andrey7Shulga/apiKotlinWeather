@@ -27,16 +27,10 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-log4j2")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-//    {
-//        exclude(
-//            "spring-boot-starter-logging",
-//            "logback-classic"
-//        )
-//    }
 
+    //Jackson
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-    implementation("io.github.microutils:kotlin-logging-jvm:3.0.4")
 //    implementation(group = "ch.qos.logback", name = "logback-classic", version = "1.4.5")
     //REST Assured
     implementation("io.rest-assured:rest-assured:5.3.0")

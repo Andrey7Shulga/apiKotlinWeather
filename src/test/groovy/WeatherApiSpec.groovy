@@ -1,12 +1,12 @@
+import code.config.LibConfig
 import code.service.Endpoints
 import code.service.ProcessService
 import code.util.restAssured.RestResponseProcessing
 import org.apache.http.HttpStatus
 import org.springframework.beans.factory.annotation.Autowired
 import spock.lang.Retry
-import spock.lang.Specification
 
-//@Retry
+@Retry
 class WeatherApiSpec extends AbstractSpringSpec {
 
     @Autowired

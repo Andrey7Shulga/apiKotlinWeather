@@ -21,41 +21,47 @@ repositories {
     maven {  url  = URI.create("https://oss.sonatype.org/content/repositories/snapshots/")}
 }
 
-//allure {
-//    version = '2.13.1'
-//    autoconfigure = false
-//}
-
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     implementation("org.springframework.boot:spring-boot-starter-log4j2")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+//    {
+//        exclude(
+//            "spring-boot-starter-logging",
+//            "logback-classic"
+//        )
+//    }
 
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
     implementation("io.github.microutils:kotlin-logging-jvm:3.0.4")
-    implementation(group = "ch.qos.logback", name = "logback-classic", version = "1.4.5")
+//    implementation(group = "ch.qos.logback", name = "logback-classic", version = "1.4.5")
     //REST Assured
     implementation("io.rest-assured:rest-assured:5.3.0")
     implementation("io.rest-assured:json-path:5.3.0")
     implementation("io.rest-assured:xml-path:5.3.0")
     implementation("io.rest-assured:json-schema-validator:5.3.0")
-    //Log4j
-    implementation("org.apache.logging.log4j:log4j-api:2.19.0")
-    implementation("org.apache.logging.log4j:log4j-core:2.19.0")
+    //Logs
+//    implementation("org.apache.logging.log4j:log4j-api:2.19.0")
+//    implementation("org.apache.logging.log4j:log4j-core:2.19.0")
+    implementation("io.github.microutils:kotlin-logging:2.1.23")
+    implementation("io.github.microutils:kotlin-logging-jvm:2.1.23")
     //Allure
     implementation("io.qameta.allure:allure-model:2.20.0")
     implementation("io.qameta.allure:allure-generator:2.20.0")
     implementation("io.qameta.allure:allure-java-commons:2.20.0")
     implementation("io.qameta.allure:allure-attachments:2.20.0")
     implementation("ru.yandex.qatools.allure:allure-java-adaptor-api:1.5.4")
-    //Spock
+    //Groovy
     implementation(platform("org.apache.groovy:groovy-bom:4.0.5"))
     implementation("org.apache.groovy:groovy")
+    //Spock
     testImplementation(platform("org.spockframework:spock-bom:2.3-groovy-4.0"))
+    testImplementation("org.spockframework:spock-spring:2.4-M1-groovy-4.0")
     testImplementation("org.spockframework:spock-core")
+
     testImplementation("org.hamcrest:hamcrest-core:2.2") // only necessary if Hamcrest matchers are used
     testRuntimeOnly("net.bytebuddy:byte-buddy:1.12.17") // allows mocking of classes (in addition to interfaces)
     testRuntimeOnly("org.objenesis:objenesis:3.3") // allows mocking of classes without default constructor (together with ByteBuddy or CGLIB)

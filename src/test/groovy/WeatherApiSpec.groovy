@@ -7,7 +7,7 @@ import spock.lang.Retry
 import spock.lang.Specification
 
 //@Retry
-class WeatherApiSpec extends Specification {
+class WeatherApiSpec extends AbstractSpringSpec {
 
     @Autowired
     private ProcessService processService

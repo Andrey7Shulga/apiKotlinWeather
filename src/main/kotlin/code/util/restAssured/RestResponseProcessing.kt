@@ -9,6 +9,7 @@ import io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspat
 import io.restassured.response.ValidatableResponse
 import io.restassured.specification.RequestSpecification
 import org.springframework.stereotype.Component
+import java.io.FileNotFoundException
 
 @Component
 class RestResponseProcessing {
@@ -23,20 +24,28 @@ class RestResponseProcessing {
         response: ValidatableResponse,
         statusCode: Int,
         jsonSchemaPath: String
-    ) =
-        checkResponse(response, statusCode)
-            .and()
-            .body(matchesJsonSchemaInClasspath(jsonSchemaPath))
+    ): ValidatableResponse =
+        try {
+            checkResponse(response, statusCode)
+                .and()
+                .body(matchesJsonSchemaInClasspath(jsonSchemaPath))
+        } catch (e: Exception) {
+            throw FileNotFoundException("File is not found on path: $jsonSchemaPath \n${e.message}")
+        }
 
     fun <T> checkAndConvertResponseToSpecificType(
         response: ValidatableResponse,
         statusCode: Int,
         clazz: Class<T>
     ): T =
-        checkResponse(response, statusCode)
-            .and()
-            .extract()
-            .`as`(clazz)
+        try {
+            checkResponse(response, statusCode)
+                .and()
+                .extract()
+                .`as`(clazz)
+        } catch (e: Exception) {
+            throw ClassCastException("Failed to cast a response to class: $clazz \n${e.message}")
+        }
 
     fun <T> checkAndConvertResponseToSpecificType(
         response: ValidatableResponse,
@@ -44,10 +53,11 @@ class RestResponseProcessing {
         jsonSchemaPath: String,
         clazz: Class<T>
     ): T =
-        checkResponseAndJsonSchema(response, statusCode, jsonSchemaPath)
-            .and()
-            .extract()
-            .`as`(clazz)
+        checkAndConvertResponseToSpecificType(
+            checkResponseAndJsonSchema(response, statusCode, jsonSchemaPath),
+            statusCode,
+            clazz
+        )
 
     fun <T> CheckAndConvertResponseToSpecificTypeList(
         response: ValidatableResponse,

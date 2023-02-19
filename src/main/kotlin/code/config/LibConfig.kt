@@ -19,5 +19,5 @@ open class LibConfig(
     private val restResponseProcessing: RestResponseProcessing
 ) {
 //    @Bean
-//    open fun processService() = ProcessService(properties, restResponseProcessing)
+//    another beans to be implemented (Transactional e.c.)
 }

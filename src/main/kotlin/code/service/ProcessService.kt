@@ -22,6 +22,10 @@ object MapKeys {
     const val QUERY = "query"
 }
 
+object FilePath {
+    const val CURRENT_WEATHER = "currentWeatherJsonSchema.json"
+}
+
 @Service
 class ProcessService(
     private val properties: ApiProperties,
@@ -34,7 +38,7 @@ class ProcessService(
         logger.debug { "Header: $header" }
         logger.debug { "Base url: $baseUrl" }
 
-        return restResponseProcessing.`create a request`(
+        return restResponseProcessing.createBaseRequest(
             Method.GET,
             baseRequestSpec(),
             ContentType.JSON,

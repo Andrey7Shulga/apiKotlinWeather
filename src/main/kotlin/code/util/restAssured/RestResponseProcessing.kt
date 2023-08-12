@@ -14,13 +14,13 @@ import java.io.FileNotFoundException
 @Component
 class RestResponseProcessing {
 
-    fun checkResponse(response: ValidatableResponse, statusCode: Int): ValidatableResponse =
+    private fun checkResponse(response: ValidatableResponse, statusCode: Int): ValidatableResponse =
         response
             .spec(baseResponseSpec())
             .assertThat()
             .statusCode(statusCode)
 
-    fun checkResponseAndJsonSchema(
+    private fun checkResponseAndJsonSchema(
         response: ValidatableResponse,
         statusCode: Int,
         jsonSchemaPath: String
@@ -33,7 +33,7 @@ class RestResponseProcessing {
             throw FileNotFoundException("File is not found on path: $jsonSchemaPath \n${e.message}")
         }
 
-    fun <T> checkAndConvertResponseToSpecificType(
+    private fun <T> checkAndConvertResponseToSpecificType(
         response: ValidatableResponse,
         statusCode: Int,
         clazz: Class<T>
@@ -70,7 +70,7 @@ class RestResponseProcessing {
             .jsonPath()
             .getList("", clazz)
 
-    fun `create a request`(
+    fun createBaseRequest(
         method: Method,
         requestSpecification: RequestSpecification,
         contentType: ContentType?,

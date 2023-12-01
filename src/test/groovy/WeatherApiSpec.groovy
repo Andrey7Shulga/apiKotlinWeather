@@ -18,7 +18,7 @@ class WeatherApiSpec extends AbstractSpringSpec {
 
     def "Authorized user is capable of getting #city's weather info"() {
         when: "A #city weather info is received"
-        ValidatableResponse response = processService.getWeatherForACityWithKey(city, Endpoints.CURRENT)
+            ValidatableResponse response = processService.getCityWeatherWithKey(city, Endpoints.CURRENT)
         then: "Checking: status code = 200, json schema is matched"
             def cityWeatherInfo = restResponseProcessing.checkAndConvertResponseToSpecificType(
                     response,

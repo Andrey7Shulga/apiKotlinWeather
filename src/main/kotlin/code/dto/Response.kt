@@ -28,10 +28,13 @@ class Current {
     @JsonProperty("wind_dir")
     val windDir: String? = null
     val pressure: Int? = null
-    val precip: Int? = null
+    @JsonProperty("precip")
+    val preCip: Int? = null
     val humidity: Int? = null
-    val cloudcover: Int? = null
-    val feelslike: Int? = null
+    @JsonProperty("cloudcover")
+    val cloudCover: Int? = null
+    @JsonProperty("feelslike")
+    val feelsLike: Int? = null
     @JsonProperty("uv_index")
     val uvIndex: Int? = null
     val visibility: Int? = null

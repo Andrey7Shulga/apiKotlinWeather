@@ -79,10 +79,13 @@ class RestResponseProcessing {
         params: Map<String, Any?>?,
         queryParams: Map<String, Any?>?,
         baseUrl: String,
-        endpoint: String,
+        endpoint: String?,
         vararg pathParams: Any?
     ): ValidatableResponse {
-        val actualUrl = baseUrl.plus(endpoint)
+        val actualUrl: String = when (endpoint) {
+            null -> baseUrl
+            else -> baseUrl.plus(endpoint)
+        }
         val request = RestAssured
             .given()
             .spec(requestSpecification)
@@ -110,7 +113,6 @@ class RestResponseProcessing {
                     .request(method, actualUrl, *pathParams)
                     .then()
             }
-
             else -> {
                 request
                     .`when`()

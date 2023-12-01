@@ -9,6 +9,7 @@ import io.restassured.config.LogConfig.logConfig
 import io.restassured.filter.log.LogDetail
 import io.restassured.filter.log.RequestLoggingFilter
 import io.restassured.filter.log.ResponseLoggingFilter
+import io.restassured.http.ContentType
 import io.restassured.specification.RequestSpecification
 import io.restassured.specification.ResponseSpecification
 
@@ -29,6 +30,7 @@ object RestAssuredSpecifications {
     fun baseRequestSpec(): RequestSpecification =
         RequestSpecBuilder()
             .setRelaxedHTTPSValidation()
+            .setContentType(ContentType.ANY)
             .addFilter(ResponseLoggingFilter())
             .addFilter(RequestLoggingFilter())
             .setConfig(restConfig)
@@ -37,6 +39,6 @@ object RestAssuredSpecifications {
     @JvmStatic
     fun baseResponseSpec(): ResponseSpecification =
         ResponseSpecBuilder()
-            .log(LogDetail.STATUS)
+            .log(LogDetail.ALL)
             .build()
 }

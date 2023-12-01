@@ -32,26 +32,32 @@ class ProcessService(
     private val restResponseProcessing: RestResponseProcessing
 ) {
 
-    private fun getRequestWithQueryParams(endpoint: String, queryParams: Map<String, Any>): ValidatableResponse {
+    private fun getRequestWithQueryParams(
+        endpoint: String,
+        queryParams: Map<String, Any>
+    ): ValidatableResponse {
         val header = Header("accept", properties.appHeaderJson)
         val baseUrl = properties.baseUri
         logger.debug { "Header: $header" }
         logger.debug { "Base url: $baseUrl" }
 
         return restResponseProcessing.createBaseRequest(
-            Method.GET,
-            baseRequestSpec(),
-            ContentType.JSON,
-            Headers(mutableListOf(header)),
-            null,
-            null,
-            queryParams,
-            baseUrl,
-            endpoint
+            method = Method.GET,
+            requestSpecification = baseRequestSpec(),
+            contentType = ContentType.JSON,
+            headers = Headers(mutableListOf(header)),
+            body = null,
+            params = null,
+            queryParams = queryParams,
+            baseUrl = baseUrl,
+            endpoint = endpoint
         )
     }
 
-    fun getWeatherForACityWithKey(city: String, endpoint: String): ValidatableResponse {
+    fun getCityWeatherWithKey(
+        city: String,
+        endpoint: String
+    ): ValidatableResponse {
         val key = properties.key
         val query = mapOf(MapKeys.ACCESS_KEY to key, MapKeys.QUERY to city)
         logger.debug { "Access key: $key" }

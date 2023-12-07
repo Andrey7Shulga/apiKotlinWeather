@@ -17,11 +17,9 @@ import io.restassured.specification.ResponseSpecification
 private val restConfig = RestAssured.config()
     .encoderConfig(
         encoderConfig().defaultContentCharset("UTF-8")
-    )
-    .decoderConfig(
+    ).decoderConfig(
         decoderConfig().defaultContentCharset("UTF-8")
-    )
-    .logConfig(
+    ).logConfig(
         logConfig().enableLoggingOfRequestAndResponseIfValidationFails()
     )
 

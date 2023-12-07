@@ -14,7 +14,10 @@ import java.io.FileNotFoundException
 @Component
 class RestResponseProcessing {
 
-    private fun checkResponse(response: ValidatableResponse, statusCode: Int): ValidatableResponse =
+    private fun checkResponse(
+        response: ValidatableResponse,
+        statusCode: Int
+    ): ValidatableResponse =
         response
             .spec(baseResponseSpec())
             .assertThat()

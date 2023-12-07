@@ -35,6 +35,5 @@ class WeatherApiSpec extends AbstractSpringSpec {
         where:
             city         | _
             "Sevastopol" | _
-
     }
 }

@@ -1,14 +1,20 @@
 package code.util
 
-fun getStringWithNumbers(length: Int, toBigInteger: Boolean): String =
-    mutableListOf<Char>().run {
+fun getStringWithNumbers(length: Int, toBigInteger: Boolean): String {
+    assert(length > 0) { "Length must be positive. Current length: $length" }
+    return mutableListOf<Char>().run {
         val charList = "0123456789".toList()
         val charListWithNoZero = charList.asSequence().filter { it != '0' }.toList()
         when {
             toBigInteger -> {
-                this.add(0, charListWithNoZero.random())
-                for (i in 1 until length) {
-                    this.add(i, charList.random())
+                when {
+                    length == 1 -> this.add(0, charList.random())
+                    else -> {
+                        this.add(0, charListWithNoZero.random())
+                        for (i in 1 until length) {
+                            this.add(i, charList.random())
+                        }
+                    }
                 }
             }
 
@@ -20,3 +26,4 @@ fun getStringWithNumbers(length: Int, toBigInteger: Boolean): String =
         }
         this.joinToString("")
     }
+}

@@ -11,6 +11,8 @@ import io.restassured.http.Method
 import io.restassured.response.ValidatableResponse
 import mu.KotlinLogging
 import org.apache.http.HttpStatus
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.assertAll
 import org.springframework.stereotype.Service
 
 private val logger = KotlinLogging.logger {}
@@ -75,5 +77,10 @@ class ProcessService(
             FilePath.CURRENT_WEATHER,
             CurrentWeatherResponse::class.java
         )
-}
 
+    fun CurrentWeatherResponse.assertCity(city: String) =
+        assertAll(
+            { assertEquals(city, location?.name, "Invalid city name") },
+            { assertEquals(true, request?.query?.contains(city), "Invalid request query") }
+        )
+}

@@ -59,8 +59,8 @@ dependencies {
     testRuntimeOnly("org.objenesis:objenesis:3.3") // allows mocking of classes without default constructor (together with ByteBuddy or CGLIB)
 
     //JUnit
-    testImplementation("org.junit.jupiter:junit-jupiter:5.7.1")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("org.junit.jupiter:junit-jupiter:5.7.1")
+    implementation("org.junit.platform:junit-platform-launcher")
 }
 
 configurations {

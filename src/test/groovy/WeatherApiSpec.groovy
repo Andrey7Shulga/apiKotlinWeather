@@ -1,10 +1,6 @@
-import code.dto.CurrentWeatherResponse
 import code.service.Endpoints
-import code.service.FilePath
 import code.service.ProcessService
-import code.util.restAssured.RestResponseProcessing
 import io.restassured.response.ValidatableResponse
-import org.apache.http.HttpStatus
 import org.springframework.beans.factory.annotation.Autowired
 import spock.lang.Retry
 
@@ -13,8 +9,6 @@ class WeatherApiSpec extends AbstractSpringSpec {
 
     @Autowired
     private ProcessService processService
-    @Autowired
-    private RestResponseProcessing restResponseProcessing
 
     def "Authorized user is capable of getting #city's weather info"() {
         when: "A #city weather info is received"
@@ -22,10 +16,7 @@ class WeatherApiSpec extends AbstractSpringSpec {
         then: "Checking: status code = 200, json schema is matched"
             def cityWeatherInfo = processService.checkResponse200(response)
         and: "Response validating"
-            verifyAll(cityWeatherInfo) {
-                assert it.location.name == city
-                assert it.request.query.contains(city)
-            }
+            processService.assertCity(cityWeatherInfo, city)
 
         where:
             city         | _

@@ -22,8 +22,7 @@ val jsonObjectMapper = jsonMapper {
     enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
 }
 
-private fun instantSerializerModule(): SimpleModule {
-    val simpleModule = SimpleModule("AnyTimeZoneInstant")
-    simpleModule.addDeserializer(Instant::class, InstantDeserializer())
-    return simpleModule
-}
+private fun instantSerializerModule() =
+    SimpleModule("AnyTimeZoneInstant").also {
+        it.addDeserializer(Instant::class, InstantDeserializer())
+    }

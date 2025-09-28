@@ -1,6 +1,7 @@
 package code.service
 
 import code.config.ApiProperties
+import code.dto.CurrentWeatherResponse
 import code.util.restAssured.RestAssuredSpecifications.baseRequestSpec
 import code.util.restAssured.RestResponseProcessing
 import io.restassured.http.ContentType
@@ -9,6 +10,7 @@ import io.restassured.http.Headers
 import io.restassured.http.Method
 import io.restassured.response.ValidatableResponse
 import mu.KotlinLogging
+import org.apache.http.HttpStatus
 import org.springframework.stereotype.Service
 
 private val logger = KotlinLogging.logger {}
@@ -65,5 +67,13 @@ class ProcessService(
         logger.info { "Endpoint: $endpoint" }
         return getRequestWithQueryParams(endpoint, query)
     }
+
+    fun checkResponse200(response: ValidatableResponse) =
+        restResponseProcessing.checkAndConvertResponseToSpecificType(
+            response,
+            HttpStatus.SC_OK,
+            FilePath.CURRENT_WEATHER,
+            CurrentWeatherResponse::class.java
+        )
 }
 

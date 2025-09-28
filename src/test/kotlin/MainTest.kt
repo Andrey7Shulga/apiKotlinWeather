@@ -1,8 +1,8 @@
 import code.util.jsonObjectMapper
 import com.fasterxml.jackson.module.kotlin.readValue
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import java.time.Instant
-import kotlin.test.assertEquals
 
 class WeatherApplicationTests {
 

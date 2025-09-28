@@ -31,16 +31,13 @@ dependencies {
     //Jackson
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-//    implementation(group = "ch.qos.logback", name = "logback-classic", version = "1.4.5")
     //REST Assured
-    implementation("io.rest-assured:rest-assured:5.3.0")
+    implementation("io.rest-assured:rest-assured:5.5.0")
     implementation("io.rest-assured:rest-assured-all:5.3.0")
     implementation("io.rest-assured:json-path:5.3.0")
     implementation("io.rest-assured:xml-path:5.3.0")
-    implementation("io.rest-assured:json-schema-validator:5.3.0")
+    implementation("io.rest-assured:json-schema-validator:5.4.0")
     //Logs
-//    implementation("org.apache.logging.log4j:log4j-api:2.19.0")
-//    implementation("org.apache.logging.log4j:log4j-core:2.19.0")
     implementation("io.github.microutils:kotlin-logging:2.1.23")
     implementation("io.github.microutils:kotlin-logging-jvm:2.1.23")
     //Allure
@@ -61,8 +58,9 @@ dependencies {
     testRuntimeOnly("net.bytebuddy:byte-buddy:1.12.17") // allows mocking of classes (in addition to interfaces)
     testRuntimeOnly("org.objenesis:objenesis:3.3") // allows mocking of classes without default constructor (together with ByteBuddy or CGLIB)
 
-    testImplementation(kotlin("test-junit5"))
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+    //JUnit
+    testImplementation("org.junit.jupiter:junit-jupiter:5.7.1")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 configurations {
@@ -71,20 +69,19 @@ configurations {
     }
 }
 
-tasks {
-    withType<KotlinCompile> {
-        kotlinOptions.jvmTarget = "11"
-    }
-    withType<Test> {
-        useJUnitPlatform()
-        testLogging {
-            events("passed", "skipped", "failed")
-            showExceptions = true
-            exceptionFormat =  org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
-            showCauses = true
-            showStackTraces = true
-            showStandardStreams = false
-        }
+tasks.withType<KotlinCompile>().configureEach {
+    kotlinOptions.jvmTarget = "11"
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging {
+        events("passed", "skipped", "failed")
+        showExceptions = true
+        exceptionFormat =  org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showCauses = true
+        showStackTraces = true
+        showStandardStreams = false
     }
 }
 

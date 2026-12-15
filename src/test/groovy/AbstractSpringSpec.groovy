@@ -1,23 +1,48 @@
 import code.config.LibConfig
+import com.github.tomakehurst.wiremock.WireMockServer
 import org.spockframework.spring.EnableSharedInjection
 import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.test.context.TestPropertySource
 import spock.lang.Shared
 import spock.lang.Specification
+
+import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options
 
 @EnableSharedInjection
 @SpringBootTest(classes = [
         LibConfig.class
 ])
-class AbstractSpringSpec extends Specification {
+@TestPropertySource(properties = [
+        "project.api.base-uri=http://localhost:8089/",
+        "project.api.key=test-api-key"
+])
+abstract class AbstractSpringSpec extends Specification {
 
-    @Shared Closure cleanupClosure
-    @Shared boolean done = false
+    static final WireMockServer wireMockServer =
+            new WireMockServer(options().port(8089))
+
+    static {
+        wireMockServer.start()
+
+        Runtime.getRuntime().addShutdownHook(
+                new Thread({ wireMockServer.stop() } as Runnable)
+        )
+    }
+
+    @Shared
+    Closure cleanupClosure
+
+    @Shared
+    boolean done = false
 
     def setup() {
+        wireMockServer.resetAll()
+
         if (!done) {
             setupSpecWithSpring()
             done = true
         }
+
         cleanupClosure = this.&cleanupSpecWithSpring()
     }
 
@@ -26,10 +51,10 @@ class AbstractSpringSpec extends Specification {
     }
 
     def setupSpecWithSpring() {
-        //override this method if Spring Beans are needed in setupSpec()
+        // Override when Spring Beans or test stubs are needed.
     }
 
     def cleanupSpecWithSpring() {
-        //override this method if Spring Beans are needed in cleanupSpec()
+        // Override when test-specific cleanup is needed.
     }
 }

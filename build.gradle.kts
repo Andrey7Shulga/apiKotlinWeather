@@ -53,6 +53,8 @@ dependencies {
     testImplementation(platform("org.spockframework:spock-bom:2.3-groovy-4.0"))
     testImplementation("org.spockframework:spock-spring:2.4-M1-groovy-4.0")
     testImplementation("org.spockframework:spock-core")
+    //WireMock
+    testImplementation("com.github.tomakehurst:wiremock-jre8:2.35.1")
 
     testImplementation("org.hamcrest:hamcrest-core:2.2") // only necessary if Hamcrest matchers are used
     testRuntimeOnly("net.bytebuddy:byte-buddy:1.12.17") // allows mocking of classes (in addition to interfaces)

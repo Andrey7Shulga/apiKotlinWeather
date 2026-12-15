@@ -10,22 +10,22 @@ import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options
 
 @EnableSharedInjection
 @SpringBootTest(classes = [
-        LibConfig.class
+    LibConfig.class
 ])
 @TestPropertySource(properties = [
-        "project.api.base-uri=http://localhost:8089/",
-        "project.api.key=test-api-key"
+    "project.api.base-uri=http://localhost:8089/",
+    "project.api.key=test-api-key"
 ])
 abstract class AbstractSpringSpec extends Specification {
 
     static final WireMockServer wireMockServer =
-            new WireMockServer(options().port(8089))
+        new WireMockServer(options().port(8089))
 
     static {
         wireMockServer.start()
 
         Runtime.getRuntime().addShutdownHook(
-                new Thread({ wireMockServer.stop() } as Runnable)
+            new Thread({ wireMockServer.stop() } as Runnable)
         )
     }
 

@@ -63,8 +63,11 @@ class ProcessService(
         endpoint: String
     ): ValidatableResponse {
         val key = properties.key
+        require(key.isNotBlank()) {
+            "Weatherstack API key is not configured. Set the WEATHERSTACK_API_KEY environment variable."
+        }
+
         val query = mapOf(MapKeys.ACCESS_KEY to key, MapKeys.QUERY to city)
-        logger.debug { "Access key: $key" }
         logger.info { "City: $city" }
         logger.info { "Endpoint: $endpoint" }
         return getRequestWithQueryParams(endpoint, query)

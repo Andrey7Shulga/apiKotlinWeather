@@ -20,7 +20,7 @@ class WireMockService {
     fun getValidWeatherStub(
         wireMockServer: WireMockServer,
         header: Header
-    ): StubMapping? {
+    ): StubMapping {
         return wireMockServer.stubFor(
             get(urlPathEqualTo(CURRENT))
                 .withHeader(header.name, equalTo(header.value))

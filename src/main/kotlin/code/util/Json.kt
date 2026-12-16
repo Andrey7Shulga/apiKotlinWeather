@@ -20,6 +20,7 @@ val jsonObjectMapper = jsonMapper {
     enable(JsonGenerator.Feature.WRITE_BIGDECIMAL_AS_PLAIN)
     enable(DeserializationFeature.USE_BIG_INTEGER_FOR_INTS)
     enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
+    enable(SerializationFeature.INDENT_OUTPUT)
 }
 
 private fun instantSerializerModule() =

@@ -1,3 +1,4 @@
+
 package code.service
 
 import code.config.ApiProperties
@@ -38,18 +39,23 @@ class ProcessService(
 
     private fun getRequestWithQueryParams(
         endpoint: String,
-        queryParams: Map<String, Any>
+        queryParams: Map<String, Any>,
+        baseUrl: String,
+        additionalHeaders: Map<String, String>
     ): ValidatableResponse {
-        val header = Header("accept", properties.appHeaderJson)
-        val baseUrl = properties.baseUri
-        logger.debug { "Header: $header" }
+        val acceptHeader = Header("accept", properties.appHeaderJson)
+        val headers = Headers(
+            (listOf(acceptHeader) + additionalHeaders.map { (name, value) -> Header(name, value) })
+                .toMutableList()
+        )
+        logger.debug { "Headers: $headers" }
         logger.debug { "Base url: $baseUrl" }
 
         return restResponseProcessing.createBaseRequest(
             method = Method.GET,
             requestSpecification = baseRequestSpec(),
             contentType = ContentType.JSON,
-            headers = Headers(mutableListOf(header)),
+            headers = headers,
             body = null,
             params = null,
             queryParams = queryParams,
@@ -58,9 +64,12 @@ class ProcessService(
         )
     }
 
+    @JvmOverloads
     fun getCityWeatherWithKey(
         city: String,
-        endpoint: String
+        endpoint: String,
+        baseUri: String = properties.baseUri,
+        additionalHeaders: Map<String, String> = emptyMap()
     ): ValidatableResponse {
         val key = properties.key
         require(key.isNotBlank()) {
@@ -70,7 +79,7 @@ class ProcessService(
         val query = mapOf(MapKeys.ACCESS_KEY to key, MapKeys.QUERY to city)
         logger.info { "City: $city" }
         logger.info { "Endpoint: $endpoint" }
-        return getRequestWithQueryParams(endpoint, query)
+        return getRequestWithQueryParams(endpoint, query, baseUri, additionalHeaders)
     }
 
     fun checkResponse200(response: ValidatableResponse) =

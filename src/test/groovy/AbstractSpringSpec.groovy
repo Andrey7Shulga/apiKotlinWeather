@@ -12,22 +12,11 @@ import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options
 @SpringBootTest(classes = [
     LibConfig.class
 ])
-@TestPropertySource(properties = [
-    "project.api.base-uri=http://localhost:8089/",
-    "project.api.key=test-api-key"
-])
+@TestPropertySource(properties = ["project.api.key=test-api-key"])
 abstract class AbstractSpringSpec extends Specification {
 
-    static final WireMockServer wireMockServer =
-        new WireMockServer(options().port(8089))
-
-    static {
-        wireMockServer.start()
-
-        Runtime.getRuntime().addShutdownHook(
-            new Thread({ wireMockServer.stop() } as Runnable)
-        )
-    }
+    // A fresh server and dynamic port belong to each Spock test instance.
+    protected WireMockServer wireMockServer
 
     @Shared
     Closure cleanupClosure
@@ -36,7 +25,8 @@ abstract class AbstractSpringSpec extends Specification {
     boolean done = false
 
     def setup() {
-        wireMockServer.resetAll()
+        wireMockServer = new WireMockServer(options().dynamicPort())
+        wireMockServer.start()
 
         if (!done) {
             setupSpecWithSpring()
@@ -56,5 +46,9 @@ abstract class AbstractSpringSpec extends Specification {
 
     def cleanupSpecWithSpring() {
         // Override when test-specific cleanup is needed.
+    }
+
+    def cleanup() {
+        wireMockServer?.stop()
     }
 }

@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import org.gradle.api.tasks.compile.GroovyCompile
 import java.net.URI
 
 plugins {
@@ -6,6 +7,7 @@ plugins {
     id("io.spring.dependency-management") version "1.1.0"
     id("io.qameta.allure") version "2.8.1"
     kotlin("jvm") version "1.7.21"
+    kotlin("plugin.spring") version "1.7.21"
     application
     groovy
 }
@@ -54,7 +56,7 @@ dependencies {
     testImplementation("org.spockframework:spock-spring:2.4-M1-groovy-4.0")
     testImplementation("org.spockframework:spock-core")
     //WireMock
-    implementation("com.github.tomakehurst:wiremock-jre8:2.35.1")
+    testImplementation("com.github.tomakehurst:wiremock-jre8:2.35.1")
 
     testImplementation("org.hamcrest:hamcrest-core:2.2") // only necessary if Hamcrest matchers are used
     testRuntimeOnly("net.bytebuddy:byte-buddy:1.12.17") // allows mocking of classes (in addition to interfaces)
@@ -73,6 +75,15 @@ configurations {
 
 tasks.withType<KotlinCompile>().configureEach {
     kotlinOptions.jvmTarget = "11"
+}
+
+tasks.named<GroovyCompile>("compileTestGroovy") {
+    dependsOn(tasks.named("compileTestKotlin"))
+    classpath += files(
+        tasks.named<KotlinCompile>("compileTestKotlin")
+            .get()
+            .destinationDirectory
+    )
 }
 
 tasks.test {

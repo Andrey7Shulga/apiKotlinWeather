@@ -1,4 +1,5 @@
 import code.config.LibConfig
+import code.config.TestConfig
 import com.github.tomakehurst.wiremock.WireMockServer
 import org.spockframework.spring.EnableSharedInjection
 import org.springframework.boot.test.context.SpringBootTest
@@ -10,7 +11,8 @@ import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options
 
 @EnableSharedInjection
 @SpringBootTest(classes = [
-    LibConfig.class
+    LibConfig.class,
+    TestConfig.class
 ])
 @TestPropertySource(properties = ["project.api.key=test-api-key"])
 abstract class AbstractSpringSpec extends Specification {

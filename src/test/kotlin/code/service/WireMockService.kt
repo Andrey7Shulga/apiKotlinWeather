@@ -9,14 +9,12 @@ import com.github.tomakehurst.wiremock.client.WireMock.equalTo
 import com.github.tomakehurst.wiremock.client.WireMock.aResponse
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 import io.restassured.http.Header
-import org.springframework.stereotype.Service
 import java.util.UUID
 
 object MockHeader {
     const val TEST_HEADER = "X-Test-Id"
 }
 
-@Service
 class WireMockService {
 
     fun getValidWeatherStub(

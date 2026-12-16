@@ -55,7 +55,7 @@ dependencies {
     implementation("io.qameta.allure:allure-attachments:2.20.0")
     implementation("ru.yandex.qatools.allure:allure-java-adaptor-api:1.5.4")
     //Groovy
-    implementation(platform("org.apache.groovy:groovy-bom:4.0.5"))
+    implementation(platform("org.apache.groovy:groovy-bom:4.0.22"))
     implementation("org.apache.groovy:groovy")
     //Spock
     testImplementation(platform("org.spockframework:spock-bom:2.3-groovy-4.0"))
@@ -69,7 +69,7 @@ dependencies {
     testRuntimeOnly("org.objenesis:objenesis:3.3") // allows mocking of classes without default constructor (together with ByteBuddy or CGLIB)
 
     //JUnit
-    implementation("org.junit.jupiter:junit-jupiter:5.7.1")
+    implementation("org.junit.jupiter:junit-jupiter")
     implementation("org.junit.platform:junit-platform-launcher")
 }
 

@@ -19,7 +19,7 @@ import org.springframework.stereotype.Service
 private val logger = KotlinLogging.logger {}
 
 object Endpoints {
-    const val CURRENT = "current"
+    const val CURRENT = "/current"
 }
 
 object MapKeys {
@@ -41,12 +41,11 @@ class ProcessService(
         endpoint: String,
         queryParams: Map<String, Any>,
         baseUrl: String,
-        additionalHeaders: Map<String, String>
+        additionalHeader: Header
     ): ValidatableResponse {
         val acceptHeader = Header("accept", properties.appHeaderJson)
         val headers = Headers(
-            (listOf(acceptHeader) + additionalHeaders.map { (name, value) -> Header(name, value) })
-                .toMutableList()
+            (listOf(acceptHeader, additionalHeader))
         )
         logger.debug { "Headers: $headers" }
         logger.debug { "Base url: $baseUrl" }
@@ -69,7 +68,7 @@ class ProcessService(
         city: String,
         endpoint: String,
         baseUri: String = properties.baseUri,
-        additionalHeaders: Map<String, String> = emptyMap()
+        additionalHeader: Header
     ): ValidatableResponse {
         val key = properties.key
         require(key.isNotBlank()) {
@@ -79,7 +78,7 @@ class ProcessService(
         val query = mapOf(MapKeys.ACCESS_KEY to key, MapKeys.QUERY to city)
         logger.info { "City: $city" }
         logger.info { "Endpoint: $endpoint" }
-        return getRequestWithQueryParams(endpoint, query, baseUri, additionalHeaders)
+        return getRequestWithQueryParams(endpoint, query, baseUri, additionalHeader)
     }
 
     fun checkResponse200(response: ValidatableResponse) =

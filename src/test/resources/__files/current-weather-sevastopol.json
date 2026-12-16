@@ -1,17 +1,17 @@
 {
   "request": {
     "type": "City",
-    "query": "Sevastopol",
+    "query": "Berlin",
     "language": "en",
     "unit": "m"
   },
   "location": {
-    "name": "Sevastopol",
-    "country": "Ukraine",
-    "region": "Crimea",
+    "name": "Berlin",
+    "country": "Germany",
+    "region": "Berlin",
     "lat": "44.6167",
     "lon": "33.5254",
-    "timezone_id": "Europe/Simferopol",
+    "timezone_id": "Europe/Berlin",
     "localtime": "2024-01-01 12:00",
     "localtime_epoch": 1704110400,
     "utc_offset": "+3.0"

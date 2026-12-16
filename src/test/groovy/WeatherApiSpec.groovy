@@ -40,6 +40,6 @@ class WeatherApiSpec extends AbstractSpringSpec {
         processService.assertCity(cityWeatherInfo, city)
 
         where:
-        city = "Berlin"
+        city << ["Berlin", "Berlin", "Berlin", "Berlin"]
     }
 }

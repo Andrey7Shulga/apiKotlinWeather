@@ -23,7 +23,8 @@ abstract class AbstractSpringSpec extends Specification {
     }
 
     def cleanup() {
+        println "An Attemp to stop WireMock: ${wireMockServer?.port()}"
         wireMockServer?.stop()
-        println "WireMock stopped: ${wireMockServer?.port()}"
+        println "WireMock stopped"
     }
 }

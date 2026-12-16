@@ -3,7 +3,7 @@ import org.gradle.api.tasks.compile.GroovyCompile
 import java.net.URI
 
 plugins {
-    id("org.springframework.boot") version "2.7.7"
+    id("org.springframework.boot") version "2.7.18"
     id("io.spring.dependency-management") version "1.1.0"
     id("io.qameta.allure") version "2.8.1"
     kotlin("jvm") version "2.2.21"
@@ -14,7 +14,12 @@ plugins {
 
 group = "org.example"
 version = "1.0-SNAPSHOT"
-java.sourceCompatibility = JavaVersion.VERSION_11
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}
 
 repositories {
     mavenCentral()
@@ -74,7 +79,7 @@ configurations {
 }
 
 tasks.withType<KotlinCompile>().configureEach {
-    compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+    compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
 }
 
 tasks.named<GroovyCompile>("compileTestGroovy") {

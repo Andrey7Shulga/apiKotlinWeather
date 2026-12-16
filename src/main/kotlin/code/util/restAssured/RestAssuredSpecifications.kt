@@ -31,6 +31,7 @@ object RestAssuredSpecifications {
             .setContentType(ContentType.ANY)
             .addFilter(ResponseLoggingFilter())
             .addFilter(RequestLoggingFilter())
+            .addFilter(AllureRestAssuredFilter())
             .setConfig(restConfig)
             .build()
 

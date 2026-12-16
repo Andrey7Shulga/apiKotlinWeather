@@ -45,6 +45,8 @@ dependencies {
     implementation("io.rest-assured:json-path:5.5.0")
     implementation("io.rest-assured:xml-path:5.5.0")
     implementation("io.rest-assured:json-schema-validator:5.5.0")
+    // Allure REST Assured
+    implementation("io.qameta.allure:allure-rest-assured:2.33.0")
     //Logs
     implementation("io.github.microutils:kotlin-logging:2.1.23")
     implementation("io.github.microutils:kotlin-logging-jvm:2.1.23")

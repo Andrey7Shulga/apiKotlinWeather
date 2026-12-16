@@ -14,6 +14,7 @@ plugins {
 
 group = "org.example"
 version = "1.0-SNAPSHOT"
+extra["rest-assured.version"] = "5.5.0"
 
 java {
     toolchain {
@@ -40,10 +41,10 @@ dependencies {
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
     //REST Assured
     implementation("io.rest-assured:rest-assured:5.5.0")
-    implementation("io.rest-assured:rest-assured-all:5.3.0")
-    implementation("io.rest-assured:json-path:5.3.0")
-    implementation("io.rest-assured:xml-path:5.3.0")
-    implementation("io.rest-assured:json-schema-validator:5.4.0")
+    implementation("io.rest-assured:rest-assured-all:5.5.0")
+    implementation("io.rest-assured:json-path:5.5.0")
+    implementation("io.rest-assured:xml-path:5.5.0")
+    implementation("io.rest-assured:json-schema-validator:5.5.0")
     //Logs
     implementation("io.github.microutils:kotlin-logging:2.1.23")
     implementation("io.github.microutils:kotlin-logging-jvm:2.1.23")
@@ -58,7 +59,7 @@ dependencies {
     implementation("org.apache.groovy:groovy")
     //Spock
     testImplementation(platform("org.spockframework:spock-bom:2.3-groovy-4.0"))
-    testImplementation("org.spockframework:spock-spring:2.4-M1-groovy-4.0")
+    testImplementation("org.spockframework:spock-spring")
     testImplementation("org.spockframework:spock-core")
     //WireMock
     testImplementation("com.github.tomakehurst:wiremock-jre8:2.35.1")

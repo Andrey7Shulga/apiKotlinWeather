@@ -4,8 +4,8 @@ import java.net.URI
 
 plugins {
     id("org.springframework.boot") version "2.7.18"
-    id("io.spring.dependency-management") version "1.1.0"
-    id("io.qameta.allure") version "2.8.1"
+    id("io.spring.dependency-management") version "1.1.7"
+    id("io.qameta.allure") version "4.3.0"
     kotlin("jvm") version "2.2.21"
     kotlin("plugin.spring") version "2.2.21"
     application
@@ -48,12 +48,8 @@ dependencies {
     //Logs
     implementation("io.github.microutils:kotlin-logging:2.1.23")
     implementation("io.github.microutils:kotlin-logging-jvm:2.1.23")
-    //Allure
-    implementation("io.qameta.allure:allure-model:2.20.0")
-    implementation("io.qameta.allure:allure-generator:2.20.0")
-    implementation("io.qameta.allure:allure-java-commons:2.20.0")
-    implementation("io.qameta.allure:allure-attachments:2.20.0")
-    implementation("ru.yandex.qatools.allure:allure-java-adaptor-api:1.5.4")
+    //Allure - plugin works
+
     //Groovy
     implementation(platform("org.apache.groovy:groovy-bom:4.0.22"))
     implementation("org.apache.groovy:groovy")
@@ -106,4 +102,8 @@ tasks.test {
 
 application {
     mainClass.set("MainKt")
+}
+
+allure {
+    version = "2.42.1"
 }

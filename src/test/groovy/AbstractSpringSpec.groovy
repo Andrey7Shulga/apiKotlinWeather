@@ -19,9 +19,11 @@ abstract class AbstractSpringSpec extends Specification {
     def setup() {
         wireMockServer = new WireMockServer(options().dynamicPort())
         wireMockServer.start()
+        println "WireMock started: ${wireMockServer.port()}"
     }
 
     def cleanup() {
         wireMockServer?.stop()
+        println "WireMock stopped: ${wireMockServer?.port()}"
     }
 }

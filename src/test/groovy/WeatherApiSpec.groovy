@@ -6,7 +6,7 @@ import io.restassured.response.ValidatableResponse
 import org.springframework.beans.factory.annotation.Autowired
 import spock.lang.Retry
 
-@Retry
+@Retry(mode = Retry.Mode.SETUP_FEATURE_CLEANUP)
 class WeatherApiSpec extends AbstractSpringSpec {
 
     @Autowired

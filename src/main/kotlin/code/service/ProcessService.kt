@@ -92,6 +92,6 @@ class ProcessService(
     fun CurrentWeatherResponse.assertCity(city: String) =
         assertAll(
             { assertEquals(city, location?.name, "Invalid city name") },
-            { assertEquals(true, request?.query?.contains(city), "Invalid request query") }
+            { assertEquals(city, request?.query, "Invalid request query") }
         )
 }

@@ -23,7 +23,7 @@ class WeatherApiSpec extends AbstractSpringSpec {
 
     def "A user is capable of getting #city's weather info"() {
         given: "A test-specific WireMock stub identified by a unique header"
-        wireMockService.getValidWeatherStub(wireMockServer, header)
+        wireMockService.getValidWeatherStub(wireMockServer, header, city, 200)
 
         when: "A #city weather info is received from this test's WireMock server"
         ValidatableResponse response = processService.getCityWeatherWithKey(
@@ -40,6 +40,6 @@ class WeatherApiSpec extends AbstractSpringSpec {
         processService.assertCity(cityWeatherInfo, city)
 
         where:
-        city << ["Berlin", "Berlin", "Berlin", "Berlin"]
+        city << ["Berlin", "London", "Madrid", "Oslo"]
     }
 }

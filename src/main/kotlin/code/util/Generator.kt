@@ -1,5 +1,13 @@
 package code.util
 
+import code.dto.CurrentWeatherResponse
+
+fun getValidCityWeatherResponse(city: String) =
+    CurrentWeatherResponse().apply {
+        location?.name = city
+        request?.query = city
+    }
+
 fun getStringWithNumbers(length: Int, toBigInteger: Boolean): String {
     assert(length > 0) { "Length must be positive. Current length: $length" }
     return mutableListOf<Char>().run {
